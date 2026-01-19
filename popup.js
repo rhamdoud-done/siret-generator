@@ -8,9 +8,9 @@ let currentSIRET = '';
 
 // Fonction pour formater le SIRET (ajout d'espaces pour la lisibilité)
 function formatSIRET(siret) {
-  return siret.substring(0, 3) + ' ' + 
-         siret.substring(3, 6) + ' ' + 
-         siret.substring(6, 9) + ' ' + 
+  return siret.substring(0, 3) + ' ' +
+         siret.substring(3, 6) + ' ' +
+         siret.substring(6, 9) + ' ' +
          siret.substring(9, 14);
 }
 
@@ -35,6 +35,17 @@ function copySIRET() {
     }, 2000);
   });
 }
+
+// Display currently assigned shortcut
+let gettingAllCommands = browser.commands.getAll();
+gettingAllCommands.then((commands) => {
+  for (let command of commands) {
+      if(command.name === "generateSIRET"){
+	  document.getElementById('shortcut').innerHTML = command.shortcut;
+      }
+  }
+});
+
 
 // Événements
 document.getElementById('reloadBtn').addEventListener('click', displayNewSIRET);
