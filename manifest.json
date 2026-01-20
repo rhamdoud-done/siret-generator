@@ -5,21 +5,28 @@
   "description": "Génère un numéro SIRET valide par clic droit dans un champ input",
   "permissions": ["contextMenus"],
   "host_permissions": ["<all_urls>"],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "siret-generator@done.fr"
+    }
+  },
+
   "action": {
-    "default_popup": "popup.html",
-    "default_icon": "icon.png",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": "res/images/icon.png",
     "default_title": "Générateur SIRET"
   },
 
   "background": {
-    "service_worker": "background.js",
-    "scripts": ["background.js"]
+    "service_worker": "src/scripts/background.js",
+    "scripts": ["src/scripts/background.js"]
   },
 
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["utils.js", "content.js"],
+      "js": ["src/scripts/content.js"],
       "run_at": "document_end"
     }
   ],
@@ -32,8 +39,8 @@
   },
 
   "icons": {
-    "16": "icon.png",
-    "48": "icon.png",
-    "128": "icon.png"
+    "16": "res/images/icon.png",
+    "48": "res/images/icon.png",
+    "128": "res/images/icon.png"
   }
 }

@@ -1,6 +1,6 @@
 // Charger le script utils.js pour accéder aux fonctions
 const script = document.createElement('script');
-script.src = 'utils.js';
+script.src = 'siret.js';
 document.head.appendChild(script);
 
 // Variable globale pour stocker le SIRET actuel
@@ -41,7 +41,7 @@ let gettingAllCommands = browser.commands.getAll();
 gettingAllCommands.then((commands) => {
   for (let command of commands) {
       if(command.name === "generateSIRET"){
-	  document.getElementById('shortcut').innerHTML = command.shortcut;
+	  document.getElementById('shortcut').textContent = command.shortcut;
       }
   }
 });
